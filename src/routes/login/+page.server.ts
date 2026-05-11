@@ -1,12 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
-import type { Actions } from './$types';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 import { auth } from '$lib/server/auth';
 import { APIError } from 'better-auth/api';
 
 export const load: PageServerLoad = (event) => {
 	if (event.locals.user) {
-		return redirect(302, '/demo/better-auth');
+		redirect(302, '/');
 	}
 	return {};
 };
@@ -22,7 +21,7 @@ export const actions: Actions = {
 				body: {
 					email,
 					password,
-					callbackURL: '/auth/verification-success'
+					callbackURL: '/'
 				}
 			});
 		} catch (error) {
@@ -32,7 +31,7 @@ export const actions: Actions = {
 			return fail(500, { message: 'Unexpected error' });
 		}
 
-		return redirect(302, '/demo/better-auth');
+		redirect(302, '/');
 	},
 	signUpEmail: async (event) => {
 		const formData = await event.request.formData();
@@ -46,7 +45,7 @@ export const actions: Actions = {
 					email,
 					password,
 					name,
-					callbackURL: '/auth/verification-success'
+					callbackURL: '/'
 				}
 			});
 		} catch (error) {
@@ -56,6 +55,6 @@ export const actions: Actions = {
 			return fail(500, { message: 'Unexpected error' });
 		}
 
-		return redirect(302, '/demo/better-auth');
+		redirect(302, '/');
 	}
 };
