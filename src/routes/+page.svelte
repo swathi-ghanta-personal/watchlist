@@ -6,29 +6,32 @@
 </script>
 
 <h1>Watchlist</h1>
-<p>Signed in as {data.user.email}</p>
+
+<div class="session-row">
+	<p>Signed in as {data.user.email}</p>
+	<form class="sign-out-inline plain" method="post" action="?/signOut" use:enhance>
+		<button type="submit" class="btn-link">Sign out</button>
+	</form>
+</div>
 
 <form method="post" action="?/addMovie" use:enhance>
 	<label>
 		Add a movie
-		<input type="text" name="title" placeholder="Title" autocomplete="off" />
+		<span class="add-movie-row">
+			<input type="text" name="title" placeholder="Title" autocomplete="off" />
+			<button type="submit">Add</button>
+		</span>
 	</label>
-	<button type="submit">Add</button>
-</form>
-{#if form?.message}
-	<p style="color: red">{form.message}</p>
-{/if}
-
-{#if data.movies.length === 0}
-	<p>No movies yet.</p>
-{:else}
-	<ul>
-		{#each data.movies as m (m.id)}
-			<li>{m.title}</li>
-		{/each}
-	</ul>
-{/if}
-
-<form method="post" action="?/signOut" use:enhance>
-	<button type="submit">Sign out</button>
+	{#if form?.message}
+		<p class="form-error">{form.message}</p>
+	{/if}
+	{#if data.movies.length === 0}
+		<p class="movie-empty">No movies yet.</p>
+	{:else}
+		<ul class="movie-list">
+			{#each data.movies as m (m.id)}
+				<li>{m.title}</li>
+			{/each}
+		</ul>
+	{/if}
 </form>

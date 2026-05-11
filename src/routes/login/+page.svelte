@@ -19,9 +19,11 @@
 		Name (for registration)
 		<input name="name" autocomplete="name" />
 	</label>
-	<button type="submit">Login</button>
-	<button type="submit" formaction="?/signUpEmail">Register</button>
+	<div class="form-actions">
+		<button type="submit">Login</button>
+		<button class="secondary" type="submit" formaction="?/signUpEmail">Register</button>
+	</div>
 </form>
 {#if form?.message}
-	<p style="color: red">{form.message}</p>
+	<p class="form-error">{form.message}</p>
 {/if}
