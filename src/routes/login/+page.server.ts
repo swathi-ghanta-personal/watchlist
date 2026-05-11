@@ -28,6 +28,7 @@ export const actions: Actions = {
 			if (error instanceof APIError) {
 				return fail(400, { message: error.message || 'Sign-in failed' });
 			}
+			console.error('[signInEmail] unexpected error', { email, error });
 			return fail(500, { message: 'Unexpected error' });
 		}
 
@@ -52,6 +53,7 @@ export const actions: Actions = {
 			if (error instanceof APIError) {
 				return fail(400, { message: error.message || 'Registration failed' });
 			}
+			console.error('[signUpEmail] unexpected error', { email, error });
 			return fail(500, { message: 'Unexpected error' });
 		}
 

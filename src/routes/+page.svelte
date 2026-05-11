@@ -17,6 +17,9 @@
 </div>
 
 <div class="movie-panel">
+	{#if data.loadError}
+		<p class="form-error movie-panel-error">{data.loadError}</p>
+	{/if}
 	{#if form?.message}
 		<p class="form-error movie-panel-error">{form.message}</p>
 	{/if}
