@@ -14,24 +14,34 @@
 	</form>
 </div>
 
-<form method="post" action="?/addMovie" use:enhance>
-	<label>
-		Add a movie
-		<span class="add-movie-row">
-			<input type="text" name="title" placeholder="Title" autocomplete="off" />
-			<button type="submit">Add</button>
-		</span>
-	</label>
+<div class="movie-panel">
 	{#if form?.message}
-		<p class="form-error">{form.message}</p>
+		<p class="form-error movie-panel-error">{form.message}</p>
 	{/if}
+	<form method="post" action="?/addMovie" use:enhance class="add-movie-form plain">
+		<label>
+			Add a movie
+			<span class="add-movie-row">
+				<input type="text" name="title" placeholder="Title" autocomplete="off" />
+				<button type="submit">Add</button>
+			</span>
+		</label>
+	</form>
 	{#if data.movies.length === 0}
 		<p class="movie-empty">No movies yet.</p>
 	{:else}
 		<ul class="movie-list">
 			{#each data.movies as m (m.id)}
-				<li>{m.title}</li>
+				<li class="movie-row">
+					<span class="movie-title">{m.title}</span>
+					<form method="post" action="?/deleteMovie" use:enhance class="movie-delete plain">
+						<input type="hidden" name="movieId" value={m.id} />
+						<button type="submit" class="btn-delete" aria-label="Remove {m.title} from watchlist">
+							Remove
+						</button>
+					</form>
+				</li>
 			{/each}
 		</ul>
 	{/if}
-</form>
+</div>

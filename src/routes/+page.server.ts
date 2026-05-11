@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { eq, desc } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { auth } from '$lib/server/auth';
 import { db } from '$lib/server/db';
@@ -36,6 +36,28 @@ export const actions: Actions = {
 			userId: event.locals.user.id,
 			title
 		});
+	},
+	deleteMovie: async (event) => {
+		if (!event.locals.user) {
+			return fail(401, { message: 'Not signed in' });
+		}
+
+		const formData = await event.request.formData();
+		const idRaw = formData.get('movieId')?.toString();
+		const movieId = idRaw ? Number.parseInt(idRaw, 10) : NaN;
+
+		if (!Number.isInteger(movieId) || movieId < 1) {
+			return fail(400, { message: 'Invalid movie' });
+		}
+
+		const removed = await db
+			.delete(movie)
+			.where(and(eq(movie.id, movieId), eq(movie.userId, event.locals.user.id)))
+			.returning({ id: movie.id });
+
+		if (removed.length === 0) {
+			return fail(404, { message: 'Movie not found' });
+		}
 	},
 	signOut: async (event) => {
 		await auth.api.signOut({
