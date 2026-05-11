@@ -4,6 +4,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { auth } from '$lib/server/auth';
 import { db } from '$lib/server/db';
 import { movie } from '$lib/server/db/schema';
+import { toSmartTypography } from '$lib/smartTypography';
 
 export const load: PageServerLoad = async (event) => {
 	if (!event.locals.user) {
@@ -22,7 +23,7 @@ export const load: PageServerLoad = async (event) => {
 export const actions: Actions = {
 	addMovie: async (event) => {
 		if (!event.locals.user) {
-			return fail(401, { message: 'Not signed in' });
+			return fail(401, { message: 'You\u2019re not signed in.' });
 		}
 
 		const formData = await event.request.formData();
@@ -34,12 +35,12 @@ export const actions: Actions = {
 
 		await db.insert(movie).values({
 			userId: event.locals.user.id,
-			title
+			title: toSmartTypography(title)
 		});
 	},
 	deleteMovie: async (event) => {
 		if (!event.locals.user) {
-			return fail(401, { message: 'Not signed in' });
+			return fail(401, { message: 'You\u2019re not signed in.' });
 		}
 
 		const formData = await event.request.formData();

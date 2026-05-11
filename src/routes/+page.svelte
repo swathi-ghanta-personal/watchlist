@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { Plus, X } from 'lucide-svelte';
+	import { toSmartTypography } from '$lib/smartTypography';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -8,7 +10,7 @@
 <h1>Watchlist</h1>
 
 <div class="session-row">
-	<p>Signed in as {data.user.email}</p>
+	<p class="session-meta">You’re signed in as {data.user.email}</p>
 	<form class="sign-out-inline plain" method="post" action="?/signOut" use:enhance>
 		<button type="submit" class="btn-link">Sign out</button>
 	</form>
@@ -23,7 +25,10 @@
 			Add a movie
 			<span class="add-movie-row">
 				<input type="text" name="title" placeholder="Title" autocomplete="off" />
-				<button type="submit">Add</button>
+				<button type="submit" aria-label="Add movie">
+					<Plus size={18} aria-hidden="true" />
+					<span class="sr-only">Add</span>
+				</button>
 			</span>
 		</label>
 	</form>
@@ -33,11 +38,16 @@
 		<ul class="movie-list">
 			{#each data.movies as m (m.id)}
 				<li class="movie-row">
-					<span class="movie-title">{m.title}</span>
+					<span class="movie-title">{toSmartTypography(m.title)}</span>
 					<form method="post" action="?/deleteMovie" use:enhance class="movie-delete plain">
 						<input type="hidden" name="movieId" value={m.id} />
-						<button type="submit" class="btn-delete" aria-label="Remove {m.title} from watchlist">
-							Remove
+						<button
+							type="submit"
+							class="btn-delete"
+							aria-label="Remove {toSmartTypography(m.title)} from watchlist"
+							title="Remove"
+						>
+							<X size={17} strokeWidth={1.75} aria-hidden="true" />
 						</button>
 					</form>
 				</li>

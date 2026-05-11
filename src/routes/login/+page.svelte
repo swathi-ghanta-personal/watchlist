@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { LogIn, UserPlus } from 'lucide-svelte';
 	import type { ActionData } from './$types';
 
 	let { form }: { form: ActionData } = $props();
@@ -20,8 +21,14 @@
 		<input name="name" autocomplete="name" />
 	</label>
 	<div class="form-actions">
-		<button type="submit">Login</button>
-		<button class="secondary" type="submit" formaction="?/signUpEmail">Register</button>
+		<button type="submit" class="btn-with-icon">
+			<LogIn size={18} aria-hidden="true" />
+			Login
+		</button>
+		<button class="secondary btn-with-icon" type="submit" formaction="?/signUpEmail">
+			<UserPlus size={18} aria-hidden="true" />
+			Register
+		</button>
 	</div>
 </form>
 {#if form?.message}
