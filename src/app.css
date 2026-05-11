@@ -45,12 +45,13 @@
 	--color-accent: #059669;
 	--color-accent-hover: #047857;
 	--color-accent-muted: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface));
-	--color-focus-ring: color-mix(in oklab, var(--color-accent) 22%, transparent);
-	--color-focus-border: color-mix(in oklab, var(--color-accent) 42%, var(--color-border));
 	--color-danger: #c41e16;
 	--color-danger-muted: color-mix(in oklab, var(--color-danger) 38%, transparent);
 	--color-shadow: 0 1px 2px rgb(16 18 40 / 7%), 0 4px 14px rgb(16 18 40 / 5%);
 	--color-overlay-hover: rgb(16 18 40 / 6%);
+	--color-input-focus-ring: color-mix(in oklab, var(--color-accent) 32%, transparent);
+	--color-input-focus-border: color-mix(in oklab, var(--color-accent) 38%, var(--color-border));
+	--transition-fast: 0.18s ease;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -64,12 +65,12 @@
 		--color-accent: #34d399;
 		--color-accent-hover: #6ee7b7;
 		--color-accent-muted: color-mix(in oklab, var(--color-accent) 18%, var(--color-surface));
-		--color-focus-ring: color-mix(in oklab, var(--color-accent) 28%, transparent);
-		--color-focus-border: color-mix(in oklab, var(--color-accent) 48%, var(--color-border));
 		--color-danger: #f87171;
 		--color-danger-muted: color-mix(in oklab, var(--color-danger) 45%, transparent);
 		--color-shadow: 0 1px 0 rgb(255 255 255 / 6%), 0 12px 40px rgb(0 0 0 / 35%);
 		--color-overlay-hover: rgb(255 255 255 / 8%);
+		--color-input-focus-ring: color-mix(in oklab, var(--color-accent) 26%, transparent);
+		--color-input-focus-border: color-mix(in oklab, var(--color-accent) 42%, var(--color-border));
 	}
 }
 
@@ -197,16 +198,20 @@ button.btn-delete {
 	border: none;
 	border-radius: var(--radius-sm);
 	transition:
-		color 0.2s ease,
-		background-color 0.2s ease,
-		transform 0.2s ease,
-		opacity 0.2s ease,
-		box-shadow 0.2s ease;
+		color var(--transition-fast),
+		background-color var(--transition-fast),
+		opacity var(--transition-fast),
+		transform var(--transition-fast);
+}
+
+button.btn-delete:active {
+	transform: scale(0.94);
+	opacity: 0.85;
 }
 
 button.btn-delete:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 2px var(--color-focus-ring);
+	box-shadow: 0 0 0 2px var(--color-input-focus-ring);
 }
 
 label {
@@ -226,17 +231,14 @@ input {
 	background: var(--color-surface);
 	color: var(--color-text);
 	transition:
-		border-color 0.2s ease,
-		box-shadow 0.2s ease;
+		border-color var(--transition-fast),
+		box-shadow var(--transition-fast);
 }
 
 input:focus {
 	outline: none;
-}
-
-input:focus-visible {
-	border-color: var(--color-focus-border);
-	box-shadow: 0 0 0 3px var(--color-focus-ring);
+	border-color: var(--color-input-focus-border);
+	box-shadow: 0 0 0 2px var(--color-input-focus-ring);
 }
 
 input::placeholder {
@@ -263,11 +265,6 @@ button:hover {
 button.btn-delete:hover {
 	background: var(--color-overlay-hover);
 	color: var(--color-text);
-	transform: scale(1.06);
-}
-
-button.btn-delete:active {
-	transform: scale(0.94);
 }
 
 button.secondary {
@@ -413,4 +410,16 @@ button.btn-link:hover {
 
 .movie-list li {
 	padding-left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	input,
+	button.btn-delete {
+		transition: none;
+	}
+
+	button.btn-delete:active {
+		transform: none;
+		opacity: 1;
+	}
 }
